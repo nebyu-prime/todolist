@@ -1,0 +1,45 @@
+<%- include("../partials/head") %>
+<%- include("../partials/nav") %>
+<main>
+  <div class="card">
+    <h1>Your todos</h1>
+    <%- include("../partials/flash") %>
+    <form action="/todos" method="POST">
+      <div class="form-group">
+        <label for="title">New todo</label>
+        <input id="title" type="text" name="title" placeholder="What needs to get done?" required />
+      </div>
+      <button class="btn primary" type="submit">Add todo</button>
+    </form>
+  </div>
+
+  <section class="todos">
+    <% if (todos.length === 0) { %>
+      <div class="todo-item">
+        <span class="todo-title">No tasks yet. Add one above.</span>
+      </div>
+    <% } %>
+
+    <% todos.forEach(todo => { %>
+      <div class="todo-item">
+        <div>
+          <div class="todo-title <%= todo.completed ? 'completed' : '' %>">
+            <%= todo.title %>
+          </div>
+        </div>
+        <div class="todo-actions">
+          <form action="/todos/<%= todo._id %>/toggle?_method=PUT" method="POST">
+            <button class="btn" type="submit">
+              <%= todo.completed ? 'Undo' : 'Done' %>
+            </button>
+          </form>
+          <a class="btn" href="/todos/<%= todo._id %>/edit">Edit</a>
+          <form action="/todos/<%= todo._id %>?_method=DELETE" method="POST">
+            <button class="btn" type="submit">Delete</button>
+          </form>
+        </div>
+      </div>
+    <% }) %>
+  </section>
+</main>
+<%- include("../partials/footer") %>
